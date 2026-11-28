@@ -1028,7 +1028,7 @@ tracert <i>ip-address</i>                            → Windows</code></pre>
 <p class="body-line">The Autonomous System (AS) number identifies the EIGRP process. Routers must use the same AS number to form neighbor relationships and exchange routing information.</p>
 <p class="body-line">Unlike RIP, EIGRP uses a classless <code>network</code> command that includes a wildcard mask to specify exactly which interfaces participate in EIGRP. Only interfaces whose IP addresses match the given network address and wildcard mask will be activated for EIGRP.</p>
 <p class="body-line">The wildcard mask is the inverse of the subnet mask. In its binary form, a <code>0</code> bit means that the corresponding address bit must match, while a <code>1</code> bit means that the corresponding bit can have any value.</p>
-<pre class="command-line"><code>Subnet Mask:   255.255.255.0
+<pre class="command-line"><code>Subnet Mask: 255.255.255.0
 Wildcard Mask: 0.0.0.255</code></pre>
 <p class="body-line">EIGRP not only supports ECMP but also can perform unequal-cost load balancing using the variance feature. EIGRP can use additional feasible successor routes with higher metrics when they meet the required conditions.</p>
 <pre class="command-line"><code>router eigrp <i>autonomous-system-number</i>
