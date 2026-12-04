@@ -1118,20 +1118,20 @@ show ip eigrp topology                   → view the EIGRP topology table</code
 <div class="table-wrap"><table><thead><tr><th>Interface Speed</th><th>Cost (Default 100 Mbps Reference)</th><th>Cost (100,000 Mbps Reference)</th></tr></thead><tbody><tr><td>10 Mbps (Ethernet)</td><td>100 / 10 = 10</td><td>100,000 / 10 = 10,000</td></tr><tr><td>100 Mbps (FastEthernet)</td><td>100 / 100 = 1</td><td>100,000 / 100 = 1,000</td></tr><tr><td>1 Gbps (Gigabit)</td><td>100 / 1,000 = 0.1 → 1</td><td>100,000 / 1,000 = 100</td></tr><tr><td>10 Gbps</td><td>100 / 10,000 = 0.01 → 1</td><td>100,000 / 10,000 = 10</td></tr></tbody></table></div>
 <p class="body-line">OSPF cost can be controlled in three ways:</p>
 <ul class="doc-list">
-  <li><strong>Direct Cost:</strong> manually assigns the OSPF cost to one interface. This overrides the automatically calculated cost.</li>
-  <pre class="command-line"><code>interface <i>interface-id</i>
-    ip ospf cost <i>cost-value</i>              → manually set the OSPF interface cost</code></pre>
-  <li><strong>Interface Bandwidth:</strong> changes the bandwidth value used in the cost calculation. Because this value can also affect other protocols such as EIGRP, changing it only to control OSPF cost is generally not recommended.</li>
-  <pre class="command-line"><code>interface <i>interface-id</i>
-    bandwidth <i>Kbps</i>                       → change the interface bandwidth value</code></pre>
   <li><strong>Reference Bandwidth:</strong> changes the reference value used to calculate the cost of all OSPF interfaces in the process. This is useful when the network contains high-speed links.</li>
   <pre class="command-line"><code>router ospf <i>process-id</i>
-    auto-cost reference-bandwidth <i>Mbps</i>    → change the OSPF reference bandwidth</code></pre>
+  auto-cost reference-bandwidth <i>Mbps</i></code></pre>
+  <li><strong>Interface Bandwidth:</strong> changes the bandwidth value used in the cost calculation. Because this value can also affect other protocols such as EIGRP, changing it only to control OSPF cost is generally not recommended.</li>
+  <pre class="command-line"><code>interface <i>interface-id</i>
+  bandwidth <i>Kbps</i></code></pre>
+  <li><strong>Direct Cost:</strong> manually assigns the OSPF cost to one interface. This overrides the automatically calculated cost.</li>
+  <pre class="command-line"><code>interface <i>interface-id</i>
+  ip ospf cost <i>cost-value</i></code></pre>
 </ul>
 <aside class="callout"><strong>Note:</strong><p>Changing the OSPF reference bandwidth is usually the better approach for high-speed networks because it produces distinct costs while preserving the relative interface speeds. The same reference bandwidth should be configured on all OSPF routers to keep cost calculations consistent.</p></aside>
 <p class="body-line">If multiple paths to the same destination have the same lowest OSPF cost, OSPF can install them as equal-cost routes and use ECMP to distribute traffic across them. The maximum number of equal-cost paths can be changed under the OSPF process:</p>
 <pre class="command-line"><code>router ospf <i>process-id</i>
-  maximum-paths <i>number</i>                → change the maximum number of ECMP paths</code></pre>
+  maximum-paths <i>number</i></code></pre>
 <aside class="callout"><strong>Note:</strong><p>The default maximum is commonly <code>4</code> equal-cost paths on Cisco IOS, although the supported value can depend on the platform and IOS version.</p></aside>
 <p class="body-line">For OSPF neighbors to establish a successful adjacency, several parameters must match:</p>
 <div class="table-wrap"><table><thead><tr><th>Requirement</th><th>Description</th></tr></thead><tbody><tr><td>Area Number</td><td>Both interfaces must belong to the same OSPF area.</td></tr><tr><td>Subnet</td><td>Neighboring interfaces must be in the same IP subnet.</td></tr><tr><td>Router ID</td><td>Each router must have a unique Router ID.</td></tr><tr><td>Hello and Dead Timers</td><td>Both routers must use the same timer values.</td></tr><tr><td>Authentication</td><td>Authentication settings must match.</td></tr><tr><td>IP MTU</td><td>The MTU value must match to allow proper database synchronization.</td></tr><tr><td>Network Type</td><td>Both interfaces must use compatible OSPF network types.</td></tr></tbody></table></div>
